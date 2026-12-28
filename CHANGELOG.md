@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.14.1 (2026-12-28)
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Fixed
+* fix(alerts): centre the path in the overlay by @dirkwa in https://github.com/dirkwa/espos-p4-cockpit/pull/300
+
+
+**Full Changelog**: https://github.com/dirkwa/espos-p4-cockpit/compare/v1.14.0...v1.14.1
+
 ## 1.14.0 (2026-12-23)
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
