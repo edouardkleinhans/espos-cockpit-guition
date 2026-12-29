@@ -101,7 +101,7 @@ void GuitionDisplay::init() {
   timer.speed_mode = LEDC_LOW_SPEED_MODE;
   timer.duty_resolution = LEDC_TIMER_10_BIT;
   timer.timer_num = LEDC_TIMER_0;
-  timer.freq_hz = 5000;
+  timer.freq_hz = 25000;  // above hearing: the backlight driver whines at 5 kHz
   timer.clk_cfg = LEDC_AUTO_CLK;
   ESP_ERROR_CHECK(ledc_timer_config(&timer));
   ledc_channel_config_t ch = {};
