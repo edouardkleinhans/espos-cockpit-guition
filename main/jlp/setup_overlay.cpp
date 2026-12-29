@@ -16,8 +16,8 @@ namespace jlp {
 
 namespace {
 
-constexpr int32_t kQrPx = 300;
-constexpr int32_t kQuietPx = 16;   // the white margin scanners need
+constexpr int32_t kQrPx = 200;
+constexpr int32_t kQuietPx = 12;   // the white margin scanners need
 // A card opened from the menu holds the setup network up; nobody walking
 // away from it should leave that open for the rest of the day.
 constexpr uint32_t kManualIdleMs = 10 * 60 * 1000;
@@ -55,12 +55,12 @@ void SetupOverlay::init() {
   lv_obj_set_clickable(root_, true);
 
   card_ = plain(root_);
-  lv_obj_set_size(card_, 880, LV_SIZE_CONTENT);
+  lv_obj_set_size(card_, LV_HOR_RES - 16, LV_SIZE_CONTENT);
   lv_obj_center(card_);
   lv_obj_set_style_bg_opa(card_, LV_OPA_COVER, LV_PART_MAIN);
   lv_obj_set_style_radius(card_, 14, LV_PART_MAIN);
   lv_obj_set_style_border_width(card_, 1, LV_PART_MAIN);
-  lv_obj_set_style_pad_all(card_, 24, LV_PART_MAIN);
+  lv_obj_set_style_pad_all(card_, 16, LV_PART_MAIN);
   lv_obj_set_style_pad_row(card_, 16, LV_PART_MAIN);
   lv_obj_set_flex_flow(card_, LV_FLEX_FLOW_COLUMN);
 
@@ -89,7 +89,7 @@ void SetupOverlay::init() {
   lv_obj_set_size(body, LV_PCT(100), LV_SIZE_CONTENT);
   lv_obj_set_flex_flow(body, LV_FLEX_FLOW_ROW);
   lv_obj_set_flex_align(body, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
-  lv_obj_set_style_pad_column(body, 28, LV_PART_MAIN);
+  lv_obj_set_style_pad_column(body, 16, LV_PART_MAIN);
 
   // Dark modules on white in every theme: a scanner needs the contrast,
   // and a red night code is one most phones will not read.
@@ -109,7 +109,7 @@ void SetupOverlay::init() {
   lv_obj_set_height(col, LV_SIZE_CONTENT);
   lv_obj_set_flex_flow(col, LV_FLEX_FLOW_COLUMN);
   lv_obj_set_style_pad_row(col, 14, LV_PART_MAIN);
-  steps_ = text(col, &jlp_font_20);
+  steps_ = text(col, &jlp_font_16);
   status_ = text(col, &jlp_font_16);
 
   lv_obj_set_hidden(root_, true);
@@ -225,9 +225,9 @@ void SetupOverlay::refresh() {
     const char* ip = w.portal_ip[0] ? w.portal_ip : "192.168.4.1";
     lv_label_set_text_fmt(steps_,
                           "1.  Scan the code with a phone camera to join\n"
-                          "     %s\n"
-                          "2.  The setup page opens by itself. If it does not,\n"
-                          "     open  http://%s\n"
+                          "%s\n"
+                          "2.  The setup page opens by itself. If it does not, "
+                          "open http://%s\n"
                           "3.  Pick the boat's network and save.",
                           w.portal_ssid, ip);
     if (w.sm.portal_clients > 0) {
