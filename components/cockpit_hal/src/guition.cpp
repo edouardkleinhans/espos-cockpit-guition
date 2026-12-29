@@ -140,6 +140,9 @@ void GuitionTouch::init() {
   cfg.y_max = GuitionDisplay::kHeight;
   cfg.rst_gpio_num = GPIO_NUM_NC;
   cfg.int_gpio_num = GPIO_NUM_NC;
+  // The panel init flips the picture; the GT911 has to follow.
+  cfg.flags.mirror_x = 1;
+  cfg.flags.mirror_y = 1;
   if (esp_lcd_touch_new_i2c_gt911(io, &cfg, &s_touch) != ESP_OK) {
     ESP_LOGW(TAG, "GT911 not found, display only");
     s_touch = nullptr;
