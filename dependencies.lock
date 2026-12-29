@@ -27,7 +27,7 @@ dependencies:
       type: service
     version: 0.5.3
   espressif/dl_fft:
-    component_hash: 965be7152132b365061abf5fc5fc7b85e525f73b94a204cdda61cfe9572c0d77
+    component_hash: 9b7287ae3e8a23ec55b7ce325cdbf9f9c06243eacacbea77235220ca95f30ca0
     dependencies:
     - name: idf
       require: private
@@ -35,21 +35,7 @@ dependencies:
     source:
       registry_url: https://components.espressif.com
       type: service
-    version: 0.8.0
-  espressif/eppp_link:
-    component_hash: 37eec7e7e8316f530a9e5a5531339bf2c297540f57b1c1135158579434db45e1
-    dependencies:
-    - name: espressif/esp_serial_slave_link
-      registry_url: https://components.espressif.com
-      require: private
-      version: ^1.1.0
-    - name: idf
-      require: private
-      version: '>=5.2'
-    source:
-      registry_url: https://components.espressif.com
-      type: service
-    version: 1.1.7
+    version: 0.8.1
   espressif/esp-dl:
     component_hash: 3148b2692a2943d7e35401dc10a181b6ba83515ec70ef51499ac5d2593eef3e2
     dependencies:
@@ -106,68 +92,76 @@ dependencies:
       registry_url: https://components.espressif.com/
       type: service
     version: 2.6.2
-  espressif/esp_codec_dev:
-    component_hash: 4779f31a3ba3f9b38aee1afe6ccb9ba8f6108dc3a6e77d39d7d714e9a215371b
+  espressif/esp_io_expander:
+    component_hash: 7b7f91270172e46ca4597e3874f48d8412e280e8c295559f5922ec38656e3e5f
     dependencies:
     - name: idf
       require: private
-      version: '>=4.0'
+      version: '>=4.4.2'
+    source:
+      registry_url: https://components.espressif.com
+      type: service
+    version: 1.2.1
+  espressif/esp_lcd_panel_io_additions:
+    component_hash: 1856c8b2c11aaa8a9fd67481582162bcad25f7064661a995f35c2ee8dd10ebcc
+    dependencies:
+    - name: espressif/cmake_utilities
+      registry_url: https://components.espressif.com
+      require: private
+      version: 0.*
+    - name: espressif/esp_io_expander
+      registry_url: https://components.espressif.com
+      require: public
+      version: ^1
+    - name: idf
+      require: private
+      version: '>=4.4.2'
     source:
       registry_url: https://components.espressif.com/
       type: service
-    version: 1.6.2
-  espressif/esp_hosted:
-    component_hash: 22b08509494d4465f0e2f91ee16973d76fe90d5a930fa3910b7a43615db001bf
+    version: 1.0.1~1
+  espressif/esp_lcd_st7701:
+    component_hash: 5ccac8c0bcc58273df2c149aa40e607ebaac70bb53f5bc40c4d07e2e3f667fee
     dependencies:
-    - name: cherry-embedded/cherryusb
+    - name: espressif/cmake_utilities
       registry_url: https://components.espressif.com
       require: private
-      rules:
-      - if: target in [esp32p4]
-      - if: $CONFIG{ESP_HOSTED_HOST_USB_CHERRYUSB_MANIFEST} == 1
-      version: '>=1.6.0'
-    - name: espressif/esp_tinyusb
-      registry_url: https://components.espressif.com
-      require: private
-      rules:
-      - if: target in [esp32s2, esp32s3, esp32s31]
-      - if: $CONFIG{ESP_HOSTED_CP_TINYUSB_MANIFEST} == 1
-      version: '*'
-    - name: espressif/iot_usbh_rndis
-      registry_url: https://components.espressif.com
-      require: private
-      rules:
-      - if: target in [esp32p4]
-      - if: $CONFIG{ESP_HOSTED_HOST_USB_RNDIS_MANIFEST} == 1
-      version: ^0.5.2
-    - name: espressif/usb_host_cdc_acm
-      registry_url: https://components.espressif.com
-      require: private
-      rules:
-      - if: target in [esp32p4]
-      - if: $CONFIG{ESP_HOSTED_HOST_USB_CDC_ACM_MANIFEST} == 1
-      version: '*'
+      version: 0.*
     - name: idf
       require: private
-      version: '>=5.5'
+      version: '>=5.4'
     source:
       registry_url: https://components.espressif.com/
       type: service
     targets:
-    - esp32
-    - esp32s2
     - esp32s3
     - esp32s31
-    - esp32c2
-    - esp32c3
-    - esp32c5
-    - esp32c6
-    - esp32c61
-    - esp32h2
-    - esp32h4
-    - esp32h21
     - esp32p4
-    version: 3.1.0
+    version: 2.0.3
+  espressif/esp_lcd_touch:
+    component_hash: 3f85a7d95af876f1a6ecca8eb90a81614890d0f03a038390804e5a77e2caf862
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=4.4.2'
+    source:
+      registry_url: https://components.espressif.com
+      type: service
+    version: 1.2.1
+  espressif/esp_lcd_touch_gt911:
+    component_hash: 9cfaca794ce4a3f822357550ec64482659b3d5d455a806158804dc58903b79ab
+    dependencies:
+    - name: espressif/esp_lcd_touch
+      registry_url: https://components.espressif.com
+      require: public
+      version: ^1.2.0
+    - name: idf
+      require: private
+      version: '>=5.2'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.2.2
   espressif/esp_new_jpeg:
     component_hash: e1e7e6991193c41ed6c9fc386702aa7821433319e7aa9c3147cd3236310cd69c
     dependencies: []
@@ -187,76 +181,6 @@ dependencies:
     - esp32c61
     - esp32h4
     version: 1.0.2
-  espressif/esp_serial_slave_link:
-    component_hash: ac1776806de0a6e371c84e87898bb983e19ce62aa7f1e2e5c4a3b0234a575d2c
-    dependencies:
-    - name: idf
-      require: private
-      version: '>=5.0'
-    source:
-      registry_url: https://components.espressif.com
-      type: service
-    version: 1.1.2
-  espressif/esp_tinyusb:
-    component_hash: 0bd9c57b7d17a45336a54949fe49f728c405b6775239dacebed818231d474929
-    dependencies:
-    - name: idf
-      require: private
-      version: '>=5.3'
-    source:
-      registry_url: https://components.espressif.com/
-      type: service
-    targets:
-    - esp32s2
-    - esp32s3
-    - esp32p4
-    - esp32h4
-    - esp32s31
-    version: 3.0.1
-  espressif/esp_websocket_client:
-    component_hash: 5a1afd42ebf82269a50245fcc163c69e1b71b3c9d920836d8ddcc47cbadac398
-    dependencies:
-    - name: idf
-      require: private
-      version: '>=5.0'
-    source:
-      registry_url: https://components.espressif.com/
-      type: service
-    version: 1.9.0
-  espressif/esp_wifi_remote:
-    component_hash: faa185898a843b9d7d0456e4094a3b5f1491a48ddd57ce0e5179e13ac6243f2c
-    dependencies:
-    - name: espressif/esp_hosted
-      registry_url: https://components.espressif.com
-      require: private
-      rules:
-      - if: target in [esp32h2, esp32p4]
-      version: '>=2.11'
-    - name: espressif/wifi_remote_over_eppp
-      registry_url: https://components.espressif.com
-      require: private
-      version: '>=0.1'
-    - name: idf
-      require: private
-      version: '>=5.3'
-    source:
-      registry_url: https://components.espressif.com/
-      type: service
-    version: 1.6.5
-  espressif/i2c_bus:
-    component_hash: 483112c1619c54c38d0b734fb25f1678733267858a77b7af2f48cc7db6dbbd84
-    dependencies:
-    - name: espressif/cmake_utilities
-      registry_url: https://components.espressif.com
-      require: private
-      version: '*'
-    - name: idf
-      require: private
-      version: '>=4.0'
-    source:
-      registry_url: https://components.espressif.com
-      type: service
-    version: 1.5.2
   espressif/mdns:
     component_hash: 2fa43caa78cc170842255bc7bf71f306bc815cae12e9496bfb12372423019ac7
     dependencies:
@@ -267,44 +191,6 @@ dependencies:
       registry_url: https://components.espressif.com/
       type: service
     version: 1.15.1
-  espressif/w5500:
-    component_hash: f76a95ce7a6029cf93aa39d47067588b24263852031f11c71e5d192ad915ec07
-    dependencies:
-    - name: espressif/wiznet_common
-      registry_url: https://components.espressif.com
-      require: private
-      version: ^1.1.0
-    - name: idf
-      require: private
-      version: '>=6.0'
-    source:
-      registry_url: https://components.espressif.com/
-      type: service
-    version: 2.0.1
-  espressif/wifi_remote_over_eppp:
-    component_hash: 1fd6968af20f0b19e421f6b519b0a8caf81d689afc3783b564c28559e45f66ef
-    dependencies:
-    - name: espressif/eppp_link
-      registry_url: https://components.espressif.com
-      require: private
-      version: '>=0.1'
-    - name: idf
-      require: private
-      version: '>=5.3'
-    source:
-      registry_url: https://components.espressif.com
-      type: service
-    version: 0.3.3
-  espressif/wiznet_common:
-    component_hash: c32814cb872f0dca09f0c97ab231f9264a65bacc13fab6baf65f71959269a73d
-    dependencies:
-    - name: idf
-      require: private
-      version: '>=5.3'
-    source:
-      registry_url: https://components.espressif.com/
-      type: service
-    version: 1.1.0
   idf:
     source:
       type: idf
@@ -572,39 +458,15 @@ dependencies:
       path: espos/components/espos_wifi
       type: local
     version: 0.45.1
-  waveshare/esp_lcd_ili9881c:
-    component_hash: 3150ce0151872e7d2b2ad03a3ce4f3a95b3598d7786d13c6a478c6835a9b423d
-    dependencies:
-    - name: espressif/cmake_utilities
-      registry_url: https://components.espressif.com
-      require: private
-      version: 0.*
-    - name: espressif/i2c_bus
-      registry_url: https://components.espressif.com
-      require: private
-      version: ^1.3.0
-    - name: idf
-      require: private
-      version: '>=5.3'
-    source:
-      registry_url: https://components.espressif.com/
-      type: service
-    targets:
-    - esp32p4
-    version: 2.0.0
 direct_dependencies:
 - bblanchon/arduinojson
 - espressif/cjson
 - espressif/esp-sr
-- espressif/esp_codec_dev
-- espressif/esp_hosted
+- espressif/esp_lcd_panel_io_additions
+- espressif/esp_lcd_st7701
+- espressif/esp_lcd_touch_gt911
 - espressif/esp_new_jpeg
-- espressif/esp_tinyusb
-- espressif/esp_websocket_client
-- espressif/esp_wifi_remote
 - espressif/mdns
-- espressif/w5500
-- espressif/wiznet_common
 - idf
 - joltwallet/littlefs
 - lvgl/lvgl
@@ -622,7 +484,6 @@ direct_dependencies:
 - signalk-espos/espos_sk_flow
 - signalk-espos/espos_time
 - signalk-espos/espos_wifi
-- waveshare/esp_lcd_ili9881c
-manifest_hash: 8d5a13f6140b3c4bbe5eea58805500b4a3c474a2e576124278c53714234cb46b
-target: esp32p4
+manifest_hash: 386f8fea2519b12fd983c679508b05a50b622dcbc900051f6241355c3f610b02
+target: esp32s3
 version: 3.0.0

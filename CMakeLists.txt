@@ -21,12 +21,11 @@ cmake_minimum_required(VERSION 3.22)
 include("${CMAKE_CURRENT_LIST_DIR}/espos/cmake/espos_project.cmake")
 espos_project_prologue(NAME "p4-cockpit"
                        PARTITIONS "${CMAKE_CURRENT_LIST_DIR}/p4_16mb.csv"
-                       COMPONENTS espos_voice espos_n2k)
+                       COMPONENTS espos_voice)
 
 # The 4B (720x720 ST7703) HAL is parked until a board is on hand again; its
 # vendored driver predates the ESP-IDF 6 esp_lcd API. Drop it from the build
 # rather than carry a dead #ifdef.
-set(EXCLUDE_COMPONENTS esp_lcd_st7703)
 
 # LVGL configuration lives in the project, not in Kconfig.
 idf_build_set_property(COMPILE_DEFINITIONS "-DLV_CONF_PATH=\"${CMAKE_CURRENT_LIST_DIR}/components/cockpit_hal/lv_conf.h\"" APPEND)

@@ -1,3 +1,15 @@
+> **Fork for the Guition ESP32-S3-4848S040 (480x480), not the P4 panels below.**
+> Removed: audio/voice, NMEA 2000, the `stream` widget. Build and flash (ESP-IDF 6.1.1):
+>
+> ```sh
+> git submodule update --init
+> idf.py build
+> idf.py -p /dev/ttyUSB0 flash
+> ```
+>
+> Images are signed with `secure_boot_signing_key.pem` (not committed): keep it,
+> a flashed device only accepts OTA updates signed with the same key.
+
 # espos-p4-cockpit
 
 ESP32-P4 firmware for Waveshare's capacitive-touch helm displays, which double as an NMEA 2000 ↔ SignalK gateway.

@@ -1,21 +1,26 @@
-# Waveshare ESP32-P4 16 MB flash. Two 6.5 MB OTA slots (LVGL + esp-sr + hosted
-# WiFi/BLE make a big image), the espOS partitions (nvs, otadata, phy, nvs_keys,
-# coredump, storage = gzipped web UI), the cockpit's own NVS "layout" store, and
-# the esp-sr WakeNet "model" partition kept at its historical offset so a model
-# flashed by the 1.x firmware survives. Offsets are explicit on purpose.
-# Name,     Type, SubType,  Offset,   Size,     Flags
-# nvs is 0xc000 (48K), matching espOS's own tables: a graph node stores its
-# settings here and a curve table is one string key of up to ~4 KB. The three
-# partitions after it shift by 0x6000 into the spare space before ota_0, which
-# does NOT move -- everything from ota_0 onwards keeps its offset, so a model
-# or layout partition flashed by an earlier firmware stays where it was.
-nvs,        data, nvs,      0x9000,   0xc000,
-otadata,    data, ota,      0x15000,  0x2000,
-phy_init,   data, phy,      0x17000,  0x1000,
-nvs_keys,   data, nvs_keys, 0x18000,  0x1000,   encrypted
-coredump,   data, coredump, 0x19000,  0x40000,
-ota_0,      app,  ota_0,    0x60000,  0x680000,
-ota_1,      app,  ota_1,    0x6E0000, 0x680000,
-layout,     data, nvs,      0xD60000, 0x20000,
-storage,    data, littlefs, 0xD80000, 0x90000,
-model,      data, fat,      0xE10000, 0x100000,
+# espOS partition table, 16 MB flash (the Waveshare ESP32-P4 panels). Two
+# 6.5 MB app slots -- LVGL plus esp-sr plus hosted WiFi/BLE make a big image
+# -- and a 1.75 MB storage partition. That leaves the last 1 MB free for the
+# esp-sr model partition below: uncomment it for on-device wake words, it
+# slots in after storage. A project needing more (its own NVS namespace as a
+# partition, a model at a historical offset) brings its own table and passes
+# it as PARTITIONS.
+# nvs is 128K: settings, WiFi, the Signal K token and keys, plus graph
+# nodes, whose calibration curve tables are one string key of up to ~4 KB
+# each. Through v0.7 it was 24K, then 48K, which a measured graph fills to
+# one page of twelve. The size is fixed at the first USB flash -- an OTA
+# never grows it -- so it is set generously while few devices exist, and
+# every bundled table carries the same size: a firmware whose settings fit
+# on one board must fit them on all of them.
+# Name,     Type, SubType,  Offset,  Size,   Flags
+nvs,        data, nvs,      ,        128K,
+otadata,    data, ota,      ,        8K,
+phy_init,   data, phy,      ,        4K,
+nvs_keys,   data, nvs_keys, ,        4K,    encrypted
+coredump,   data, coredump, ,        64K,
+ota_0,      app,  ota_0,    ,        6656K,
+ota_1,      app,  ota_1,    ,        6656K,
+storage,    data, littlefs, ,        1792K,
+# model,    data, fat,      ,        1M,
+layout,   data, nvs,      ,        128K,
+model,    data, fat,      ,        896K,
